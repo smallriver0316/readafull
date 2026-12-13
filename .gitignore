@@ -140,3 +140,7 @@ vite.config.ts.timestamp-*
 
 # CLAUDE
 CLAUDE.local.md
+
+# Externally installed agents: local-only (machine-specific memory paths, source not tracked)
+.claude/agents/
+.claude/agent-memory/

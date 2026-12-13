@@ -2,19 +2,11 @@
 
 This file provides guidance to Claude Code when working with code in this repository.
 
-## Project Overview
+The shared project guidance for all coding agents lives in AGENTS.md, imported below so the two never drift apart. Edit AGENTS.md, not this file, for project-wide changes.
 
-Readafull is a cloud-native mobile application designed to improve English speaking skills for Japanese learners through AI-powered reading practice and pronunciation support.
+@AGENTS.md
 
-The project details are written as documentation in [.kiro/specs/readafull-mvp](.kiro/specs/readafull-mvp) and [.kiro/steering](.kiro/steering).
-Especially for product's overview, refer to [.kiro/steering/product.md](.kiro/steering/product.md).
-For the technology stack, refer to [.kiro/steering/tech.md](.kiro/steering/tech.md).
-Those are based on [.kiro/specs/readafull-mvp/requirements.md](.kiro/specs/readafull-mvp/requirements.md).
+## Claude Code Specifics
 
-It is necessary to read these documents to understand this project before supporting the development.
-
-## Architecture Overview
-
-Refer to [.kiro/steering/structure.md](.kiro/steering/structure.md).
-
-For the details of the product design, refer to [.kiro/specs/readafull-mvp/design_aws.md](.kiro/specs/readafull-mvp/design_aws.md).
+- `.claude/rules/workflow.md` is loaded automatically and defines the Git workflow, commit messages, and when to use each skill and agent.
+- `CLAUDE.local.md` (not committed) holds personal settings such as the AWS profile and development deployment steps.

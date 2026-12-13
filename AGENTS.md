@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to LLM coding assistants (such as Cloude Code, AWS Kiro, Google Gemini, OpenAI Codex, etc) when working with code in this repository.
+This file provides guidance to LLM coding assistants (such as Claude Code, AWS Kiro, Google Gemini, OpenAI Codex, etc) when working with code in this repository.
 
 ## Project Overview
 
@@ -22,3 +22,5 @@ For the details of the product design, refer to [.kiro/specs/readafull-mvp/desig
 ## Development Notes
 
 On the development process, we follow the steps written in [.kiro/specs/readafull-mvp/tasks.md](.kiro/specs/readafull-mvp/tasks.md).
+
+The branch/PR workflow, commit message convention, and the list of available skills and agents are in [.claude/rules/workflow.md](.claude/rules/workflow.md). It applies to every agent, despite its location. Skills are in `.claude/skills/` and `.agents/skills/` (the latter is pinned by `skills-lock.json`).
