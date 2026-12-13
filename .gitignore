@@ -144,3 +144,7 @@ CLAUDE.local.md
 # Externally installed agents: local-only (machine-specific memory paths, source not tracked)
 .claude/agents/
 .claude/agent-memory/
+
+# External skills managed by the `skills` CLI: pinned in skills-lock.json, restored with `npx skills install`
+.agents/
+.claude/skills/aws-well-architected-review
