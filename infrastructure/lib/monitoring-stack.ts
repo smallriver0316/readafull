@@ -60,7 +60,7 @@ export class MonitoringStack extends cdk.Stack {
     // Create metrics and alarms for each Lambda function
     const lambdaWidgets: cloudwatch.IWidget[] = [];
 
-    lambdaFunctions.forEach((fn, index) => {
+    lambdaFunctions.forEach((fn) => {
       // Error rate alarm
       const errorMetric = fn.metricErrors({
         statistic: 'Sum',

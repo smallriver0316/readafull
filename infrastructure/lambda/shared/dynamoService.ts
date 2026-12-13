@@ -20,7 +20,6 @@ import {
   AudioSession,
   CreateAudioSessionInput,
   CreateTextInput,
-  DEFAULT_USER_PREFERENCES,
   EntityType,
   TextContent,
   UserPreferences,
