@@ -23,4 +23,4 @@ For the details of the product design, refer to [.kiro/specs/readafull-mvp/desig
 
 On the development process, we follow the steps written in [.kiro/specs/readafull-mvp/tasks.md](.kiro/specs/readafull-mvp/tasks.md).
 
-The branch/PR workflow, commit message convention, and the list of available skills and agents are in [.claude/rules/workflow.md](.claude/rules/workflow.md). It applies to every agent, despite its location. Skills are in `.claude/skills/` and `.agents/skills/` (the latter is pinned by `skills-lock.json`).
+The branch/PR workflow, commit message convention, and the list of available skills and agents are in [.claude/rules/workflow.md](.claude/rules/workflow.md). It applies to every agent, despite its location. Skills are in `.claude/skills/`. External skills installed with the `skills` CLI (currently `aws-well-architected-review`) are not committed: they are pinned in `skills-lock.json`, so after cloning restore them with `npx skills install --frozen-lockfile -a claude-code -y`.

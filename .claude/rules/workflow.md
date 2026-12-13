@@ -70,7 +70,7 @@ Reference the related task number from `tasks.md` in the Summary.
 
 ## Skills and Agents
 
-Skills live in `.claude/skills/`. `aws-well-architected-review` is installed under `.agents/skills/` (pinned in `skills-lock.json`) and symlinked into `.claude/skills/` so Claude Code can find it. The two agents in `.claude/agents/` came with an external AWS tooling install. They are git-ignored (local-only, because they embed machine-specific memory paths) and optional, so do not rely on them being present in a fresh clone. Their tools are limited to `Bash, Grep, Glob, Read`.
+Skills live in `.claude/skills/`. `aws-well-architected-review` is not committed: it is pinned in `skills-lock.json`, installed under `.agents/skills/` and linked into `.claude/skills/`. After cloning, restore it with `npx skills install --frozen-lockfile -a claude-code -y`. The two agents in `.claude/agents/` came with an external AWS tooling install. They are git-ignored (local-only, because they embed machine-specific memory paths) and optional, so do not rely on them being present in a fresh clone. Their tools are limited to `Bash, Grep, Glob, Read`.
 
 | Name | Kind | Origin | Use when |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Skills live in `.claude/skills/`. `aws-well-architected-review` is installed und
 | `test` | skill | project | Writing/running tests, fixing failures, before finishing any change |
 | `code-review` | skill | project | Standard review of a PR or working diff. Required in Review and Test (step 4) |
 | `aws-cdk` | skill | external (source not recorded) | Writing or changing CDK stacks under `infrastructure/` |
-| `aws-well-architected-review` | skill | external (`aws/agent-toolkit-for-aws`) | On-demand architecture review, e.g. before production (Tasks 17-18). Not part of the per-PR flow |
+| `aws-well-architected-review` | skill | external (`aws/agent-toolkit-for-aws`), restored from `skills-lock.json` | On-demand architecture review, e.g. before production (Tasks 17-18). Not part of the per-PR flow |
 | `code-quality-reviewer` | agent | external, local-only | Optional deeper, bug-focused second opinion on a diff, after `code-review` |
 | `code-improvement-advisor` | agent | external, local-only | Optional readability/performance suggestions for specific files |
 

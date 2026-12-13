@@ -17,7 +17,7 @@ readafull/
 │   ├── specs/              # Feature specifications and implementation plans
 │   └── steering/           # AI guidance documents
 ├── .claude/                # Claude Code: rules/, skills/, agents/ (see rules/workflow.md)
-├── .agents/skills/         # Externally installed skills (pinned by skills-lock.json)
+├── .agents/skills/         # Externally installed skills (git-ignored; restored from skills-lock.json)
 ├── AGENTS.md               # Guidance for all coding agents (CLAUDE.md imports it)
 ├── CLAUDE.md
 ├── skills-lock.json
