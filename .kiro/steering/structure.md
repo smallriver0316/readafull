@@ -4,17 +4,30 @@
 
 ```
 readafull/
-├── docs/                    # Project documentation
-│   └── concept.md          # Product concept and feature specifications
-├── .kiro/                  # Kiro AI assistant configuration
+├── infrastructure/          # AWS CDK app (implemented through Task 3)
+│   ├── bin/                # CDK app entry point (readafull.ts)
+│   ├── config/             # Per-environment config (development / staging / production)
+│   ├── lib/                # CDK stacks: auth, storage, api, monitoring
+│   ├── lambda/             # Lambda sources: auth-triggers, custom-resources,
+│   │                       #   shared (DynamoDB data layer), and per-feature function dirs
+│   ├── scripts/            # setup.sh, deploy.sh, destroy.sh
+│   └── test/               # Jest unit tests (*.test.ts)
+├── .kiro/                  # Kiro configuration
+│   ├── concept.md          # Product concept and feature specifications
 │   ├── specs/              # Feature specifications and implementation plans
 │   └── steering/           # AI guidance documents
+├── .claude/                # Claude Code: rules/, skills/, agents/ (see rules/workflow.md)
+├── .agents/skills/         # Externally installed skills (git-ignored; restored from skills-lock.json)
+├── AGENTS.md               # Guidance for all coding agents (CLAUDE.md imports it)
+├── CLAUDE.md
+├── skills-lock.json
+├── eslint.config.mjs       # ESLint flat config (TypeScript)
 ├── LICENSE                 # MIT license
-├── README.md              # Project overview
-└── .gitignore             # Git ignore rules (Node.js focused)
+├── README.md               # Project overview
+└── .gitignore              # Git ignore rules (Node.js focused)
 ```
 
-## AWS Cloud-Native Structure (To be implemented)
+## Target Structure (`infrastructure/` exists; `mobile/`, `shared/`, `tests/` are not created yet)
 
 ```
 readafull/
@@ -25,11 +38,15 @@ readafull/
 │   │   ├── storage-stack.ts # DynamoDB and S3 resources
 │   │   └── monitoring-stack.ts # CloudWatch and X-Ray setup
 │   ├── lambda/             # Lambda function source code
+│   │   ├── shared/         # DynamoDB data layer (types, keys, dynamoService)
+│   │   ├── auth-triggers/  # Cognito triggers (post-confirmation)
+│   │   ├── custom-resources/ # CloudFormation custom resources (social IdP registration)
 │   │   ├── text-generation/ # Bedrock text generation service
 │   │   ├── translation/    # Amazon Translate integration
 │   │   ├── tts-generation/ # Amazon Polly TTS service
 │   │   ├── audio-processing/ # S3 audio file processing
 │   │   └── user-profile/   # User management and preferences
+│   ├── bin/ config/ scripts/ test/ # App entry, environment config, deploy scripts, Jest tests
 │   └── cdk.json           # CDK configuration
 ├── mobile/                 # React Native mobile application
 │   ├── src/
@@ -140,7 +157,7 @@ readafull/
 
 ### Testing Strategy
 
-- Unit tests co-located with source code
+- Infrastructure unit tests in `infrastructure/test/*.test.ts` (Jest, `roots: test`); mobile tests in `mobile/__tests__/`
 - Integration tests in dedicated test directory
 - Mocks and fixtures organized by test type
 

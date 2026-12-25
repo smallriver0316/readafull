@@ -1,5 +1,7 @@
 # Design Document
 
+> **Superseded.** This is the original, pre-AWS design and is kept for reference only. It still uses the old English/Japanese-only data model (`englishText`, `japaneseTranslation`). The authoritative design is [design_aws.md](design_aws.md); do not implement from this file.
+
 ## Overview
 
 Readafull is a mobile application that helps Japanese English learners improve their speaking skills through AI-powered reading practice. The application provides generated English texts with Japanese translations, voice recording capabilities, and AI text-to-speech functionality for comprehensive pronunciation practice.

@@ -27,14 +27,14 @@
     "mobile:ios": "cd mobile && npm run ios",
     "mobile:android": "cd mobile && npm run android",
     "mobile:test": "cd mobile && npm test",
-    "lint": "eslint . --ext .ts,.tsx",
+    "lint": "eslint .",
     "test": "npm run infra:test && npm run mobile:test",
     "clean": "rm -rf node_modules infrastructure/node_modules mobile/node_modules infrastructure/cdk.out"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^6.21.0",
-    "@typescript-eslint/parser": "^6.21.0",
-    "eslint": "^8.56.0",
-    "typescript": "^5.3.3"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.75.0"
   }
 }

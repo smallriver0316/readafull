@@ -249,7 +249,7 @@ When encountering CDK errors:
 
 1. **Synthesis errors**: Check construct properties and TypeScript types
 2. **Deployment errors**: Review CloudFormation error messages
-3. **CDK Nag violations**: Use `ExplainCDKNagRule` to understand and fix
+3. **CDK Nag violations**: Search the rule ID with `mcp__aws-iac__search_cdk_documentation` to understand and fix
 4. **Documentation needed**: Search with `search_documentation`
 
 ## Output Guidelines
@@ -275,7 +275,7 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { Construct } from 'constructs';
 
 interface MyStackProps extends cdk.StackProps {
-  environment: 'dev' | 'prod';
+  environment: 'development' | 'staging' | 'production'; // matches infrastructure/config/environment.ts
 }
 
 export class MyStack extends cdk.Stack {

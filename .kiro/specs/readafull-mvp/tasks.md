@@ -23,13 +23,13 @@
 - [ ] 4. Build core Lambda functions for AI services
 - [ ] 4.1 Implement text generation Lambda function
   - Create Lambda function integrating with Amazon Bedrock for text generation
-  - Implement difficulty-based prompt engineering for appropriate content levels
+  - Implement difficulty-based prompt engineering for appropriate content levels, generating in the user's `learningLanguage` (default: English)
   - Add error handling and retry logic for Bedrock API calls
   - Write unit tests for text generation service
   - _Requirements: 1.1, 1.2, 1.3, 2.1, 2.2, 2.3_
 
 - [ ] 4.2 Implement translation Lambda function
-  - Create Lambda function integrating with Amazon Translate for Japanese translations
+  - Create Lambda function integrating with Amazon Translate to translate from `learningLanguage` into `nativeLanguage` (default: Japanese)
   - Implement caching layer using ElastiCache for frequently translated content
   - Add error handling for translation failures
   - Write unit tests for translation service
@@ -37,7 +37,7 @@
 
 - [ ] 4.3 Implement TTS Lambda function
   - Create Lambda function integrating with Amazon Polly for text-to-speech
-  - Configure neural voice settings for natural English pronunciation
+  - Configure neural voice settings per `learningLanguage` for natural pronunciation (default: English)
   - Implement S3 integration for TTS audio file storage and presigned URL generation
   - Write unit tests for TTS generation and S3 operations
   - _Requirements: 6.1, 6.2, 6.3, 6.4_
@@ -94,7 +94,7 @@
 
 - [ ] 10. Build main practice screen functionality
 - [ ] 10.1 Create text display and generation interface
-  - Build text display component with Japanese translation toggle
+  - Build text display component with a native-language translation toggle
   - Implement difficulty selector with beginner/intermediate/advanced options
   - Create "Generate New Text" button with loading states and error handling
   - Add text content caching for offline access
@@ -122,7 +122,7 @@
   - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
 - [ ] 12. Implement settings and user profile screen
-  - Build settings screen with audio quality and preference options
+  - Build settings screen with audio quality, learning/native language selection, and preference options
   - Create user profile management displaying social login provider information and profile picture
   - Implement preference synchronization between mobile app and AWS
   - Add sign out functionality with proper session cleanup for social providers
