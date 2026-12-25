@@ -148,3 +148,24 @@ CLAUDE.local.md
 # External skills managed by the `skills` CLI: pinned in skills-lock.json, restored with `npx skills install`
 .agents/
 .claude/skills/aws-well-architected-review
+
+# Externally installed skills (not committed; install locally as needed)
+.claude/skills/cavecrew
+.claude/skills/caveman
+.claude/skills/caveman-commit
+.claude/skills/caveman-evidence-review
+.claude/skills/caveman-explore
+.claude/skills/caveman-help
+.claude/skills/caveman-learn
+.claude/skills/caveman-manage
+.claude/skills/caveman-optimize
+.claude/skills/caveman-review
+.claude/skills/i-have-adhd
+.claude/skills/investigate-first
+.claude/skills/lean-build
+.claude/skills/megacave
+.claude/skills/migration
+.claude/skills/safe-refactor
+.claude/skills/surgical-patch
+.claude/skills/ultracave
+.claude/skills/verify-and-stop
